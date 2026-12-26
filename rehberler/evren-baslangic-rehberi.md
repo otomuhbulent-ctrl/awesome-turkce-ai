@@ -3,7 +3,7 @@
 > **Kimin için?** Yerli yapay zekâ altyapısını denemek isteyen öğrenciler, geliştiriciler ve meraklılar.
 > **Ne öğreneceksin?** EVREN'e giriş yapmayı, tarayıcıda model denemeyi, API anahtarı almayı, kullanım şartlarını kabul etmeyi ve Python ile ilk isteğini göndermeyi.
 
-*Bu, topluluk tarafından hazırlanmış resmî olmayan bir rehberdir. Rakamlar ve model listesi 2 Kasım 2026 tarihinde [EVREN'in herkese açık sayfalarından](https://evren.ssyz.org.tr/llm-inference) alınmıştır; platform geliştikçe değişebilir.*
+*Bu, topluluk tarafından hazırlanmış resmî olmayan bir rehberdir. Rakamlar ve model listesi 26 Aralık 2026 tarihinde [EVREN'in herkese açık sayfalarından](https://evren.ssyz.org.tr/llm-inference) alınmıştır; platform geliştikçe değişebilir.*
 
 ---
 
@@ -39,10 +39,9 @@ Farklı modelleri karşılaştırmak için aynı soruyu birkaç modele sor. Hang
 | İhtiyacın | Önerilen model | Neden |
 |---|---|---|
 | Ne seçeceğini bilmiyorsan | `auto` | İsteği analiz edip uygun modele yönlendirir |
-| Kod yazma, ajan görevleri | `deepseek-v4.1-flash` | 1M bağlam, filoda en çok kullanılan model |
-| Derin akıl yürütme, uzun belge | `glm-5.3` | Filonun "amiral" modeli |
-| Hızlı, yüksek hacimli sohbet | `qwen3.8-flash-next` | Düşük gecikme, en yüksek eşzamanlılık |
-| Görsel / belge anlama | `qwen3-vl-30b`, `gemma-4-31b` | Grafik, ekran görüntüsü ve belge yorumlama |
+| Kod yazma, ajan görevleri, uzun belge | `deepseek-v4.1-flash` | 1M bağlam, araç kullanımı ve ayarlanabilir düşünme derinliği |
+| Hızlı, yüksek hacimli sohbet | `qwen3.8-flash-next` | Düşük aktif parametre, yüksek hacim için |
+| Görsel / belge anlama | `qwen3-vl-30b` | Grafik, ekran görüntüsü ve belge yorumlama |
 
 ## Adım 3: API anahtarı oluştur
 
@@ -147,21 +146,23 @@ with EvrenLLMClient() as llm:
 
 Sohbet modellerinin yanında, Türkçe projelerde işine yarayacak özel modeller de var:
 
-- **`qwen3-embedding-8b`:** Metni vektöre çevirir. Türkçe gömme ölçütü TR-TEB'de birinci sırada; Türkçe arama ve RAG projeleri için.
+- **`qwen3-embedding-8b`:** Metni vektöre çevirir. EVREN'in ilan ettiği TR-TEB (Türkçe gömme ölçütü) puanı 64,58; Türkçe arama ve RAG projeleri için.
 - **`laya`:** EVREN'in Türkçe için ince ayar yaptığı karar modeli. Metin üretmez; bir metni sınıflandırır (şikâyet mi, acil mi, iptal riski var mı gibi). `/v1/systemone` ucundan çağrılır.
 - **`qwen3-asr-1.7b`:** Konuşmayı metne çevirir, Türkçe destekli. Toplantı ve altyazı için.
 - **`voxcpm2`:** Metni sese çevirir. Türkçe sayı, tarih ve kısaltmaları doğru okur; dört hazır Türkçe ses sunar (deniz, ece, emre, kaan). `/v1/audio/speech` ucundan çağrılır.
 
 ## Kota ve limitler
 
-EVREN'in [LLM Çıkarımı sayfasındaki](https://evren.ssyz.org.tr/llm-inference) "Kota ve Limitler" bölümünde 2 Kasım 2026 itibarıyla ilan edilen değerler (güncel değerler için sayfayı kontrol et):
+EVREN'in [LLM Çıkarımı sayfasındaki](https://evren.ssyz.org.tr/llm-inference) "Kota ve Limitler" bölümünde 26 Aralık 2026 itibarıyla ilan edilen değerler (güncel değerler için sayfayı kontrol et):
 
 | Limit | Değer |
 |---|---|
-| Günlük toplam kota | 15.000.000 token (her gün 03:00'te yenilenir) |
+| Günlük toplam kota | 25.000.000 token (her gün 03:00'te yenilenir) |
 | Dakikalık hacim | 500.000 token |
 | Eşzamanlı istek | 32 |
-| Ücret | 1 Aralık 2026'ya kadar tüm çıkarım istekleri **ücretsiz** |
+| Ücret | Kullandığın kadar **kredi (CR)**; fiyatlar model kartlarında, 1M token başına. Hafta içi 09:00-18:00 arası **2 katı** |
+
+> Kasım 2026'daki ücretsiz dönem sona erdi. Ücretsiz döneme güvenerek yazdığın döngüleri ve toplu işleri çalıştırmadan önce fiyatı kontrol et.
 
 Kalan kotanı her yanıtın `x-ratelimit-*` başlıklarında görebilirsin.
 
