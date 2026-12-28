@@ -85,6 +85,7 @@ Bu repoda hazırlanan adım adım Türkçe rehberler:
 - [MTEB](https://github.com/embeddings-benchmark/mteb) - Metin gömme modelleri için kapsamlı benchmark; Türkçe duygu analizi, hukuk ve RAG görevleri de içerir.
 - [Mukayese](https://github.com/alisafaya/mukayese) - Türkçe NLP görevleri için kapsamlı benchmark ve karşılaştırma çalışması.
 - [TurkishMMLU](https://github.com/ArdaYueksel/TurkishMMLU) - Türkçe dil modellerinin bilgi ve muhakeme yeteneğini ölçen çoktan seçmeli soru seti. Veri setine erişim için depodaki yönergeye göre araştırmacılarla iletişime geçmek gerekir.
+- [Wold Türkçe Sınavı](https://wold.cloud/turkce-yapay-zeka-sinavi) - Ek, yazım, deyim, alfabe sırası ve hece ölçüsü üzerine 85 soruluk küçük sınav; dört açık modelin bütün yanıtları JSON olarak açık.
 
 ## Katkıda Bulun
 
